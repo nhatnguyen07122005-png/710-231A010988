@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Đồng hồ đếm ngược</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #34495e; color: white; margin: 0; }
+        #timer { font-size: 6rem; font-weight: bold; background: rgba(0,0,0,0.3); padding: 20px 40px; border-radius: 15px; }
+        .danger { animation: pulse 1s infinite alternate; color: #e74c3c; }
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 10px #e74c3c; }
+            100% { transform: scale(1.1); text-shadow: 0 0 30px #e74c3c; }
+        }
+        .logic-note { max-width: 600px; margin-top: 40px; font-family: Arial, sans-serif; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; }
+        a { color: #f1c40f; text-decoration: none; margin-bottom: 20px; font-family: Arial; }
+    </style>
+</head>
+<body>
+    <a href="index.html">← Về trang chủ</a>
+    <h1>Thời gian còn lại</h1>
+    <div id="timer">10:00</div>
+
+    <div class="logic-note">
+        <strong>Logic tư duy:</strong> Sử dụng <code>setInterval</code> chạy mỗi 1000ms. Khởi tạo tổng số giây là 600. Tính số phút bằng <code>Math.floor(time / 60)</code> và giây bằng <code>time % 60</code>. Khi thời gian nhỏ hơn 60s, thêm class CSS <code>danger</code> để kích hoạt animation chớp đỏ. Quan trọng: Phải gọi <code>clearInterval()</code> khi thời gian = 0 để tránh Memory Leak (trình duyệt chạy ngầm hàm tốn RAM). Nếu deploy thực tế, thời gian nên fetch từ API server để tránh user đổi giờ máy tính.
+    </div>
+
+    <script>
+        let totalSeconds = 10 * 60; // 10 phút
+        const timerDisplay = document.getElementById('timer');
+        let intervalId;
+
+        function updateTimer() {
+            const minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+            
+            // Format 0x
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            let displayMins = minutes < 10 ? '0' + minutes : minutes;
+
+            timerDisplay.textContent = `${displayMins}:${seconds}`;
+
+            if (totalSeconds < 60) {
+                timerDisplay.classList.add('danger');
+            }
+
+            if (totalSeconds === 0) {
+                clearInterval(intervalId); // Xóa bộ đếm tránh memory leak
+                setTimeout(() => alert("Đã hết thời gian!"), 100);
+            } else {
+                totalSeconds--;
+            }
+        }
+
+        intervalId = setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>

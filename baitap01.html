@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Danh sách sản phẩm</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        input { width: 100%; padding: 10px; margin-bottom: 20px; box-sizing: border-box; font-size: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .card { background: #fff; border: 1px solid #ddd; padding: 15px; text-align: center; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .error { color: red; text-align: center; display: none; font-weight: bold; }
+        .logic-note { margin-top: 30px; padding: 15px; background: #e8f4f8; border-left: 4px solid #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← Về trang chủ</a>
+        <h2>Tìm kiếm sản phẩm</h2>
+        <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm...">
+        <p id="errorMsg" class="error">Không tìm thấy sản phẩm nào!</p>
+        <div class="grid" id="productList"></div>
+
+        <div class="logic-note">
+            <strong>Logic tư duy lập trình:</strong> Dữ liệu được chứa trong mảng Object. Bắt sự kiện <code>input</code> trên ô tìm kiếm để lọc (filter) mảng theo thời gian thực. Sử dụng <code>toLowerCase()</code> cho cả từ khóa và tên sản phẩm để không phân biệt hoa thường. Để tránh XSS Injection, dữ liệu render ra DOM sử dụng <code>textContent</code> thông qua việc tạo Element thay vì nối chuỗi <code>innerHTML</code> trực tiếp với input người dùng.
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Laptop Dell XPS 15", price: "40.000.000đ" },
+            { id: 2, name: "MacBook Pro M3", price: "50.000.000đ" },
+            { id: 3, name: "Lenovo Legion Y7000P", price: "30.000.000đ" },
+            { id: 4, name: "iPhone 13 Pro Max", price: "20.000.000đ" },
+            { id: 5, name: "Bàn phím cơ Logitech", price: "2.500.000đ" }
+        ];
+
+        const productList = document.getElementById('productList');
+        const searchInput = document.getElementById('searchInput');
+        const errorMsg = document.getElementById('errorMsg');
+
+        function render(data) {
+            productList.innerHTML = '';
+            if(data.length === 0) {
+                errorMsg.style.display = 'block';
+            } else {
+                errorMsg.style.display = 'none';
+                data.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'card';
+                    const h3 = document.createElement('h3');
+                    h3.textContent = item.name; // Tránh XSS
+                    const p = document.createElement('p');
+                    p.textContent = item.price;
+                    p.style.color = 'green';
+                    div.appendChild(h3);
+                    div.appendChild(p);
+                    productList.appendChild(div);
+                });
+            }
+        }
+
+        render(products);
+
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase().trim();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(keyword));
+            render(filtered);
+        });
+    </script>
+</body>
+</html>

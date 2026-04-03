@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phần 1: Lý Thuyết</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 900px; margin: 0 auto; line-height: 1.6; }
+        .answer-box { background: #fff; padding: 20px; margin-bottom: 20px; border-left: 5px solid #e74c3c; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #e74c3c; font-size: 1.2rem; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; color: #d35400; }
+        a.back { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #3498db; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back">← Quay lại Trang chủ</a>
+    <h1>Phần 1: Trả lời Lý thuyết (40 điểm)</h1>
+
+    <div class="answer-box">
+        <h2>Câu 1: Khác biệt giữa position absolute và relative</h2>
+        <p><strong>Giải thích:</strong> <code>position: relative</code> giữ nguyên phần tử trong luồng tài liệu chuẩn (normal flow) và cho phép dịch chuyển nó dựa trên vị trí gốc. <code>position: absolute</code> loại bỏ phần tử khỏi luồng chuẩn, định vị nó tương đối so với phần tử cha gần nhất có thuộc tính position khác <code>static</code>.</p>
+        <p><strong>Ví dụ Responsive:</strong> Khi làm một nút "Close" (X) góc phải trên cùng của một Card. Ta đặt Card là <code>relative</code> và nút Close là <code>absolute</code> với <code>top: 10px; right: 10px;</code>. Dù màn hình co giãn, nút vẫn luôn bám góc phải của Card.</p>
+        <p><strong>Ảnh hưởng Deploy:</strong> Nếu lạm dụng <code>absolute</code> mà không có container <code>relative</code> bọc ngoài, khi deploy lên web và xem trên mobile (màn hình nhỏ), các phần tử sẽ bị tràn viền (overflow) hoặc đè lên nhau, làm vỡ layout hoàn toàn.</p>
+    </div>
+
+    <div class="answer-box">
+        <h2>Câu 2: Quy trình đăng ký Domain và cấu hình Hosting</h2>
+        <p><strong>Quy trình:</strong> Đăng ký mua Domain từ nhà cung cấp -> Thuê Hosting/sử dụng dịch vụ miễn phí -> Trỏ Nameserver/Bản ghi A (DNS) từ Domain về IP của Hosting -> Upload mã nguồn HTML/CSS/JS lên Hosting.</p>
+        <p><strong>Vai trò DNS:</strong> Hệ thống phân giải tên miền giúp dịch địa chỉ dễ nhớ (ví dụ: tenban.com) thành địa chỉ IP của server chứa web để trình duyệt có thể truy cập.</p>
+        <p><strong>Công cụ không cần Server:</strong> 1. GitHub Pages (deploy trực tiếp từ repo). 2. Netlify (kéo thả thư mục hoặc liên kết GitHub).</p>
+        <p><strong>Rủi ro bảo mật:</strong> Nếu website JS tĩnh không dùng HTTPS (SSL), dữ liệu truyền đi có thể bị đánh cắp. Ngoài ra, việc để lộ API Key quan trọng trong file JS tĩnh cũng là rủi ro lớn vì ai cũng có thể xem source code trên trình duyệt.</p>
+    </div>
+
+    <div class="answer-box">
+        <h2>Câu 3: So sánh let, const và var</h2>
+        <p><strong>Scope:</strong> <code>var</code> có phạm vi hàm (function scope). <code>let</code> và <code>const</code> có phạm vi khối (block scope - trong cặp ngoặc nhọn {}).</p>
+        <p><strong>Hoisting:</strong> Cả 3 đều được đưa lên đầu phạm vi. Tuy nhiên, <code>var</code> được khởi tạo với giá trị <code>undefined</code>. <code>let</code> và <code>const</code> nằm trong vùng chết tạm thời (Temporal Dead Zone - TDZ) và không thể truy cập trước khi khai báo, gây lỗi <code>ReferenceError</code>.</p>
+        <p><strong>Ví dụ lỗi:</strong> <code>console.log(a); let a = 10;</code> (Sẽ báo lỗi Cannot access 'a' before initialization).</p>
+        <p><strong>Debug DevTools:</strong> Mở Chrome DevTools (F12) -> tab Sources. Đặt Breakpoint (điểm dừng) tại dòng code lỗi để xem giá trị biến trong Scope, hoặc xem thông báo đỏ ở tab Console để biết chính xác dòng nào gây lỗi.</p>
+    </div>
+
+    <div class="answer-box">
+        <h2>Câu 4: Event Delegation trong JavaScript</h2>
+        <p><strong>Giải thích:</strong> Kỹ thuật gắn một Event Listener duy nhất vào phần tử cha, thay vì gắn nhiều Listener vào các phần tử con. Kỹ thuật này tận dụng cơ chế Event Bubbling (sự kiện nổi bọt từ con lên cha).</p>
+        <p><strong>Ví dụ:</strong> Nếu có một thẻ <code>&lt;ul id="list"&gt;</code> và thêm động các thẻ <code>&lt;li&gt;</code> bằng JS. Thay vì lặp qua từng <code>li</code> để gắn sự kiện click, ta chỉ gắn <code>document.getElementById('list').addEventListener('click', function(e) { if(e.target.tagName === 'LI') { ... } });</code></p>
+        <p><strong>Tối ưu hiệu suất:</strong> Giảm đáng kể lượng RAM tiêu thụ do trình duyệt không phải lưu trữ hàng trăm hàm lắng nghe sự kiện. Giúp web mượt mà hơn và không cần phải gắn lại sự kiện khi các phần tử DOM mới được thêm vào.</p>
+    </div>
+</body>
+</html>

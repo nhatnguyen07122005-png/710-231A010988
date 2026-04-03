@@ -1,0 +1,1 @@
+// Code JavaScript đã được viết inline trực tiếp trong các file HTML theo đúng yêu cầu đề bài.
